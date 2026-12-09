@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Amorim · Portfólio</title>
+<meta name="description" content="Portfólio de Guilherme de Pádua Ferreira Amorim, estudante de engenharia de IA aplicada. Estudos de caso da Trilha Automação com IA do Programa Trilhas 3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto e técnico, de quem mostra trabalho com evidência, sem floreio
+   IDEA: um mapa de metrô; a trajetória é a linha, cada etapa é uma estação
+   PICTURE: o mapa da trilha no topo; nas seções, uma linha grossa à esquerda que muda de cor
+   COLOUR and TYPE: branco, tinta escura, linhas azul, âmbar, verde e vermelho; Figtree 800 + Figtree
+   LAYOUT: página única, seções numeradas pela linha, estudos de caso com a mesma estrutura */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101418,#eef1f5);--mute:light-dark(#4d5866,#a7b0bd);--soft:light-dark(#f2f4f7,#181d25);--rule:light-dark(#dfe3e8,#2a313c);--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--red:#e6261f;--line:var(--blue)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px;margin:30px 0 10px}
+p{margin:0 0 14px;max-width:70ch}a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.band{position:relative;padding:clamp(40px,5vw,76px) max(5vw,16px) clamp(40px,5vw,76px) calc(max(5vw,16px) + 52px)}
+.band::before{content:"";position:absolute;left:max(5vw,16px);top:0;bottom:0;width:10px;border-radius:2px;background:var(--line)}
+.wrap{max-width:1140px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--ink);color:var(--bg)}.btn.solid:hover{opacity:.88}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.band{padding-left:calc(16px + 32px)}.band::before{width:7px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .in{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px);max-width:1240px}
+.top b{font-weight:800;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.top nav a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:22px;text-decoration:none;font-weight:600;font-size:15px}
+.top nav a:hover,.top nav a:focus-visible{background:var(--soft)}
+.top nav i{width:11px;height:11px;border-radius:50%;border:3px solid var(--c)}
+@media(max-width:760px){.top b{display:none}.top nav{margin-left:0}}
+</style>
+<header class="top"><div class="in">
+  <b>Guilherme Amorim</b>
+  <nav aria-label="Seções">
+    <a href="#sobre" style="--c:var(--red)"><i></i>Sobre</a>
+    <a href="#trilhas" style="--c:var(--blue)"><i></i>Trilhas 3</a>
+    <a href="#projetos" style="--c:var(--amber)"><i></i>Projetos</a>
+    <a href="#formacao" style="--c:var(--green)"><i></i>Formação</a>
+    <a href="#contato" style="--c:var(--red)"><i></i>Contato</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{--line:var(--red);padding-top:clamp(44px,6vw,84px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .kick{font-weight:600;color:var(--mute);margin-bottom:12px;display:block}
+.hero h1{font-size:clamp(36px,5.2vw,54px);margin-bottom:16px}
+.hero .lead{font-size:19px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0;list-style:none}
+.tags li{padding:5px 12px;border-radius:16px;background:var(--soft);font-size:14.5px;font-weight:600}
+.map{width:100%;height:auto;display:block}
+.map text{font:600 13px Figtree,system-ui,sans-serif;fill:var(--ink)}
+.map .sub{fill:var(--mute);font-weight:400}
+.map .ln{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.map .st{fill:var(--bg);stroke-width:4}
+.map .ix{fill:var(--bg);stroke:var(--ink);stroke-width:4.5}
+.map .tag{font-size:11.5px;font-weight:800;fill:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="kick">Em transição para engenharia de IA aplicada · Itapecuru Mirim, MA</span>
+      <h1>Guilherme de Pádua Ferreira Amorim</h1>
+      <p class="lead">Sou bacharel em Ciência e Tecnologia pela UFMA, trabalhei três anos como desenvolvedor web e estou migrando para a engenharia de IA aplicada. Aqui estão os projetos que fiz na Trilha Automação com IA.</p>
+      <div class="row">
+        <a class="btn solid" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://www.linkedin.com/in/guilherme-de-p%C3%A1dua-b484a3215/">LinkedIn</a>
+        <a class="btn" href="https://github.com/guilhermedpadua">GitHub</a>
+      </div>
+      <ul class="tags"><li>Make</li><li>Webhook e APIs</li><li>Google Sheets</li><li>UiPath</li><li>React</li><li>Node.js</li></ul>
+    </div>
+    <svg class="map" viewBox="0 0 690 360" role="img" aria-labelledby="mapt">
+      <title id="mapt">Mapa da trilha: o Curso 1 leva ao Desafio 01, o Curso 2 leva ao Desafio 02, e os dois chegam a este portfólio</title>
+      <path class="ln" stroke="var(--blue)" d="M24 96H452"/>
+      <path class="ln" stroke="var(--amber)" d="M330 96V306"/>
+      <path class="ln" stroke="var(--green)" d="M452 96L522 166V306"/>
+      <path class="ln" stroke="var(--red)" d="M330 306H522"/>
+      <rect x="10" y="114" width="62" height="22" rx="11" fill="var(--blue)"/><text class="tag" x="41" y="129" text-anchor="middle">Curso 1</text>
+      <g class="st" stroke="var(--blue)"><circle cx="60" cy="96" r="9"/><circle cx="150" cy="96" r="9"/><circle cx="240" cy="96" r="9"/></g>
+      <circle class="ix" cx="330" cy="96" r="11"/><circle class="ix" cx="452" cy="96" r="11"/>
+      <text x="60" y="66" text-anchor="middle">Mapear</text><text class="sub" x="60" y="81" text-anchor="middle">VSM</text>
+      <text x="150" y="66" text-anchor="middle">Gargalo</text><text class="sub" x="150" y="81" text-anchor="middle">causa raiz</text>
+      <text x="240" y="66" text-anchor="middle">Pensamento</text><text class="sub" x="240" y="81" text-anchor="middle">computacional</text>
+      <text x="330" y="66" text-anchor="middle">Make</text><text class="sub" x="330" y="81" text-anchor="middle">automação</text>
+      <text x="452" y="66" text-anchor="middle">RPA</text><text class="sub" x="452" y="81" text-anchor="middle">UiPath</text>
+      <circle class="st" stroke="var(--green)" cx="522" cy="166" r="9"/>
+      <text x="538" y="162">Curso 2</text><text class="sub" x="538" y="177">áreas do negócio</text>
+      <circle class="ix" cx="330" cy="206" r="12"/>
+      <text x="314" y="202" text-anchor="end">Desafio 01</text><text class="sub" x="314" y="217" text-anchor="end">Manutenção Guarás</text>
+      <circle class="ix" cx="522" cy="246" r="12"/>
+      <text x="538" y="242">Desafio 02</text><text class="sub" x="538" y="257">Gráfica Traço Rápido</text>
+      <circle class="ix" cx="426" cy="306" r="13" style="stroke:var(--red)"/>
+      <text x="426" y="340" text-anchor="middle" style="font-weight:800;font-size:15px">Portfólio</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.sec-h{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;position:relative}
+.sec-h::before{content:"";position:absolute;left:-58px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.kick{font-weight:600;color:var(--mute);font-size:15px}
+@media(max-width:600px){.sec-h::before{left:-41px;width:18px;height:18px;border-width:4px}}
+.sobre{--line:var(--red);background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,40px)}
+.how{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:h}
+.how li{background:var(--bg);border-radius:10px;padding:16px 18px;counter-increment:h}
+.how b{display:block;font-size:17px;margin-bottom:4px}.how b::before{content:counter(h) ". ";color:var(--mute)}
+.how span{color:var(--mute);font-size:15px}
+</style>
+<section class="band sobre" id="sobre">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Sobre</span><h2>Minha transição para a IA aplicada</h2></div>
+    <div class="two">
+      <div>
+        <p>Sou bacharel em Ciência e Tecnologia pela UFMA e trabalhei três anos, de 2022 a 2025, como desenvolvedor web freelance, com React e Node.js. Hoje estou migrando para a engenharia de IA aplicada: sistemas que usam LLMs, agentes e RAG para resolver problemas reais. Para isso, faço a trilha Engenheiro de Agentes de IA da Alura.</p>
+      </div>
+      <div>
+        <p>A Trilha Automação com IA, do Programa Trilhas 3, somou a essa transição o lado de processo: antes de construir qualquer solução, entender o problema, medir onde ele está e decidir onde a automação ou a IA realmente ajudam. Os projetos abaixo são estudos de caso de formação, com empresas fictícias, construídos e testados de ponta a ponta.</p>
+      </div>
+    </div>
+    <h3>O que a trilha somou</h3>
+    <ol class="how">
+      <li><b>Mapear processos</b><span>Etapas, responsáveis, tempo de trabalho e de espera, lead time.</span></li>
+      <li><b>Achar o gargalo</b><span>Escolher com dados onde agir e chegar à causa com os 5 Porquês.</span></li>
+      <li><b>Desenhar a solução</b><span>Decomposição, algoritmo com se/senão, gatilho, condição e ação.</span></li>
+      <li><b>Construir e medir</b><span>Automações no Make com planilhas, formulários, e-mail, webhooks e APIs, testadas e com custo medido.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.trilhas{--line:var(--blue)}
+.mods{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.mods li{background:var(--soft);border-radius:10px;padding:16px 16px 14px;border-top:6px solid var(--c,var(--blue))}
+.mods b{display:block;font-size:17px;margin-bottom:4px}.mods span{color:var(--mute);font-size:15px}
+</style>
+<section class="band trilhas" id="trilhas">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Programa Trilhas 3 · SECTI e FAPEMA, Governo do Maranhão · 2026</span><h2>Trilha Automação com IA</h2></div>
+    <div class="two">
+      <div>
+        <p>O Trilhas é o programa de formação em tecnologia do Governo do Maranhão, feito pela SECTI com a FAPEMA. Na Trilha Automação com IA, a regra é começar pelo processo e não pela ferramenta: primeiro entender onde o tempo se perde, depois decidir o que automatizar.</p>
+        <p>Cada aula tem um artefato, e todos eles avançam um mesmo projeto: a automação do fluxo de entrega de uma loja de roupas. Os dois desafios foram casos à parte, avaliados separadamente. A trilha segue em andamento.</p>
+      </div>
+      <div>
+        <p><b>Curso 1</b> ensinou o método inteiro, em cinco módulos. <b>Curso 2</b>, Automação de Processos em Áreas do Negócio, levou o método para casos com mais de um cenário trabalhando junto, comunicação com o cliente e otimização de consumo.</p>
+      </div>
+    </div>
+    <ol class="mods">
+      <li><b>1. Mapeamento</b><span>VSM, etapas, responsáveis, tempo de trabalho e de espera, lead time</span></li>
+      <li><b>2. Gargalo e causa</b><span>Gargalo justificado com dados, 5 Porquês e tipos de espera</span></li>
+      <li><b>3. Pensamento computacional</b><span>Decomposição, padrões, abstração e algoritmo com se/senão</span></li>
+      <li style="--c:var(--amber)"><b>4. Make</b><span>Gatilho, condição e ação em cenários no Make</span></li>
+      <li><b>5. RPA</b><span>Robôs de automação de tela com UiPath</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.proj{--line:var(--amber);background:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--bg);border-radius:12px;padding:22px 22px 20px;border-top:8px solid var(--c);display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:24px}
+.card .meta{color:var(--mute);font-size:14.5px;font-weight:600}
+.card .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.card .nums div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.card .nums strong{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.1;white-space:nowrap}
+.card .nums span{font-size:13px;color:var(--mute)}
+.card ul.tags{margin:4px 0 6px}
+.card .go{margin-top:auto;font-weight:700}
+</style>
+<section class="band proj" id="projetos">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Projetos</span><h2>Três estudos de caso, do processo à automação testada</h2></div>
+    <p>O projeto da trilha está sendo construído aula a aula e continua em andamento. Os desafios são casos à parte, com empresas e dados fictícios dos enunciados. Todos seguem o mesmo caminho: problema, análise, solução, evidência e aprendizado.</p>
+    <div class="cards">
+      <article class="card" style="--c:var(--blue)">
+        <span class="meta">Projeto da trilha · em andamento · construído aula a aula</span>
+        <h3>Fluxo de entrega de uma loja de roupas</h3>
+        <p>Pedidos pagos que esperavam horas pela entrega passam a entrar sozinhos numa fila organizada por saída e por bairro, com aviso ao dono e relatório.</p>
+        <div class="nums"><div><strong>73,8%</strong><span>do lead time era espera pela entrega</span></div><div><strong>0</strong><span>digitações do sistema até a fila</span></div><div><strong>4 → 2</strong><span>operações por pedido</span></div></div>
+        <ul class="tags"><li>VSM</li><li>UiPath</li><li>Make</li><li>Webhook</li><li>Google Sheets</li></ul>
+        <a class="go" href="#projeto-trilha">Ler o estudo de caso</a>
+      </article>
+      <article class="card" style="--c:var(--amber)">
+        <span class="meta">Desafio 01 · Curso 1 · individual</span>
+        <h3>Manutenção Guarás</h3>
+        <p>Liberação de colaborador para nova obra. A conferência dos treinamentos e o aviso ao coordenador passam a acontecer na hora.</p>
+        <div class="nums"><div><strong>26h34</strong><span>lead time antes</span></div><div><strong>97,7%</strong><span>do tempo era espera</span></div><div><strong>~3h10</strong><span>lead time estimado</span></div></div>
+        <ul class="tags"><li>VSM</li><li>5 Porquês</li><li>Make</li><li>Google Sheets</li><li>Gmail</li></ul>
+        <a class="go" href="#desafio-01">Ler o estudo de caso</a>
+      </article>
+      <article class="card" style="--c:var(--green)">
+        <span class="meta">Desafio 02 · Curso 2 · em dupla com Fernanda Carvalho</span>
+        <h3>Gráfica Traço Rápido</h3>
+        <p>Pedidos de impressão com valor e prazo calculados na hora, fila organizada e relatório que se atualiza sozinho.</p>
+        <div class="nums"><div><strong>~1 min</strong><span>resposta (antes até 1 h)</span></div><div><strong>2</strong><span>cenários orquestrados</span></div><div><strong>6 a 7</strong><span>créditos por pedido</span></div></div>
+        <ul class="tags"><li>Google Forms</li><li>Make</li><li>Webhook</li><li>Google Sheets</li><li>Gmail</li></ul>
+        <a class="go" href="#desafio-02">Ler o estudo de caso</a>
+      </article>
+    </div>
+    
+  </div>
+</section>
+
+<style>
+.case{--line:var(--amber)}
+.case.g{--line:var(--green)}
+.case.b{--line:var(--blue)}.case.b .step{color:#fff}
+.step{display:inline-block;font-size:13px;font-weight:800;letter-spacing:0;padding:3px 10px;border-radius:12px;background:var(--line);color:#101418;margin:34px 0 8px}
+.case.g .step{color:#fff}
+.step+h3{margin-top:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:6px 0 8px}
+.figs div{padding:16px 18px;border-radius:10px;background:var(--soft)}
+.figs strong{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14.5px;color:var(--mute)}
+.figs .hot{background:var(--hot,#ffd84a);color:#101418}.figs .hot span{color:#3b3420}
+figure{margin:0 0 22px}figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--rule);background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0 8px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap}
+.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}.no{background:color-mix(in srgb,var(--red) 16%,transparent)}
+.why{counter-reset:w;list-style:none;padding:0;margin:0}
+.why li{counter-increment:w;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--rule)}
+.why li::before{content:counter(w);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#101418;font-weight:800;display:grid;place-items:center;font-size:14px}
+pre{background:var(--soft);border-radius:10px;padding:16px 18px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 8px}
+.note{font-size:14px;color:var(--mute)}
+.learn{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:0 0 14px}
+.links{margin-top:24px}
+</style>
+<section class="band case b" id="projeto-trilha">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Projeto da trilha · em andamento · loja de roupas (nome preservado)</span><h2>O pedido já estava pago, mas esperava 4 horas para sair para entrega</h2></div>
+    <div class="two">
+      <div>
+        <span class="step">Problema</span>
+        <p>A loja vende de 100 a 130 pedidos por semana. Do primeiro contato até a roupa chegar no cliente, o lead time num dia normal é de 5h25, com só 50 minutos de trabalho. Quase todo o resto é o pedido pago esperando a entrega, que pode chegar a 2 dias úteis, porque as entregas ficam concentradas no dono, que também atende os clientes.</p>
+      </div>
+      <div>
+        <span class="step">Análise</span>
+        <div class="figs">
+          <div class="hot"><strong>73,8%</strong><span>do lead time: 4 h de espera pela entrega</span></div>
+          <div><strong>5h25</strong><span>lead time num dia normal</span></div>
+        </div>
+        <p class="note">Mapeamento VSM com entrevista do dono. No pior caso, com 2 dias de espera, o gargalo passa de 95% do lead time. Tempos estimados, a confirmar com pedidos reais.</p>
+      </div>
+    </div>
+    <span class="step">Solução, construída aula a aula</span>
+    <ol class="tl">
+      <li><time>Curso 1</time><div><b>Fila de entregas no Make</b><span>Cada pedido para entrega vira uma linha na planilha da fila, com o horário de saída definido sozinho (10h, 13h ou 16h).</span></div></li>
+      <li><time>24/11/2026</time><div><b>Robô no UiPath para a etapa de tela</b><span>O robô entra no sistema da loja (uma simulação), lê os pedidos pagos e manda para a fila só as entregas pendentes. No teste, leu 8 pedidos, enviou os 5 de entrega e o Make gravou os 5 na fila, sem nenhuma digitação.</span></div></li>
+      <li><time>25/11/2026</time><div><b>Triagem por bairro e aviso ao dono</b><span>Dois cenários ligados por webhook: a Triagem confere se o bairro está na área de entrega e a Notificação manda ao dono um e-mail com cliente, endereço, peças e saída. Fora da área, o pedido é marcado na planilha e ninguém é avisado à toa.</span></div></li>
+      <li><time>26/11/2026</time><div><b>Otimização medida no Histórico</b><span>O repasse HTTP e Webhook entre os cenários gastava metade das operações. Juntei tudo num cenário: de 6 para 4 módulos e de 4 para 2 operações por pedido aprovado, com o mesmo e-mail.</span></div></li>
+      <li><time>27/11/2026</time><div><b>Relatório que se atualiza sozinho</b><span>Aba com total de pedidos, aceitos, recusados, taxa de aprovação, tempo médio e pedidos por bairro, com gráfico. Uma linha nova na fila e o total subiu de 20 para 21 sem tocar no relatório.</span></div></li>
+    </ol>
+    <span class="step">Aprendizado</span>
+    <p class="learn">RPA e Make se completam: o robô resolve a etapa de tela, onde não há integração, e o Make cuida do resto. E medir antes de cortar mostrou que o maior custo estava num repasse entre cenários, não na lógica do processo.</p>
+    <p class="note">A trilha ainda não terminou: as próximas aulas vão continuar este projeto, e esta página será atualizada a cada etapa.</p>
+  </div>
+</section>
+
+<section class="band case" id="desafio-01">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Desafio 01 · Curso 1 · Manutenção Guarás</span><h2>A liberação levava 26 horas, mas o trabalho em si levava 37 minutos</h2></div>
+    <p>Antes de começar numa obra nova, o colaborador precisa estar com três treinamentos obrigatórios em dia. Os supervisores reclamavam que, mesmo com tudo certo, a confirmação chegava horas depois. Analisei o caso de Rafael Mendes, mecânico de manutenção mobilizado para a Unidade Industrial Norte, do pedido às 08:00 de 05/10 até a liberação às 10:34 do dia seguinte.</p>
+    <div class="figs">
+      <div><strong>26h34</strong><span>lead time, do pedido à liberação</span></div>
+      <div><strong>37 min</strong><span>de trabalho real (2,3%)</span></div>
+      <div><strong>97,7%</strong><span>do tempo foi espera</span></div>
+      <div class="hot"><strong>17h46</strong><span>gargalo: 66,9% do lead time</span></div>
+    </div>
+
+    <span class="step">Análise</span>
+    <h3>Mapa AS-IS</h3>
+    <figure><img src="img/desafio01-asis.png" alt="Mapa AS-IS com cinco etapas: supervisor, assistente de mobilização, equipe de treinamentos, coordenador de segurança e assistente, com as esperas entre elas; a maior, de 17h46, está destacada como gargalo" width="1575" height="746"><figcaption>Cinco etapas, quatro esperas. A comunicação entre as etapas era por e-mail ou por uma planilha que cada um consultava quando podia.</figcaption></figure>
+    <div class="two">
+      <div>
+        <h3>Gargalo</h3>
+        <p>O maior tempo parado ficou entre o status “Apto para validação” e a validação do Coordenador de Segurança: 1.066 minutos, mais que todas as outras esperas somadas (491 min). O trabalho dessa etapa leva 5 minutos. O problema não era a análise, era o coordenador saber que havia alguém esperando. Foi essa espera que jogou a liberação para o dia seguinte.</p>
+        <p><b>Tipo de espera:</b> por informação (falta de aviso entre as etapas), agravada pela consulta em lote da planilha em horários fixos.</p>
+      </div>
+      <div>
+        <h3>5 Porquês</h3>
+        <ol class="why">
+          <li>Rafael só foi liberado no dia seguinte porque a validação foi às 09:00 do dia 06.</li>
+          <li>A validação atrasou porque o coordenador só viu o pedido ao abrir a planilha de manhã.</li>
+          <li>Ele só viu ali porque nenhuma mensagem foi enviada quando o status mudou.</li>
+          <li>Nada foi enviado porque o processo depende de cada um consultar a planilha por conta própria.</li>
+          <li><b>Causa raiz:</b> nunca foi definido um aviso quando a solicitação muda de etapa.</li>
+        </ol>
+      </div>
+    </div>
+
+    <span class="step">Solução</span>
+    <div class="two">
+      <div>
+        <h3>Direção e decomposição</h3>
+        <p>Quando a solicitação muda de etapa, o responsável pela próxima é avisado na hora, sem abrir a planilha. Decompondo: receber a solicitação, identificar colaborador e obra, consultar os três treinamentos, decidir se está apto, atualizar o status e avisar quem age a seguir. A regra é a mesma para qualquer colaborador: os três precisam estar “Válido”.</p>
+      </div>
+      <div>
+        <h3>Algoritmo</h3>
+<pre>QUANDO uma solicitação for registrada:
+  buscar os treinamentos pela matrícula
+  SE os 3 treinamentos estão "Válido"
+    status = "Apto para validação"
+    e-mail na hora ao Coordenador
+  SENÃO
+    status = "Pendente de regularização"
+    e-mail ao supervisor com a pendência</pre>
+      </div>
+    </div>
+    <h3>Cenário no Make: gatilho, condição e ação</h3>
+    <figure><img src="img/desafio01-automacao.png" alt="Fluxo no Make: gatilho Watch Rows na planilha de mobilizações, busca dos treinamentos, router com a condição dos três treinamentos válidos, e duas ações: apto com e-mail ao coordenador, ou pendente com e-mail ao supervisor" width="1800" height="265"><figcaption>Sete módulos, usando só o que a empresa já tinha: duas planilhas e e-mail.</figcaption></figure>
+
+    <span class="step">Evidência</span>
+    <h3>Execução e testes</h3>
+    <figure><img src="img/desafio01-make-execucao.png" alt="Cenário no Make depois do Run once: o módulo de busca rodou 2 vezes e o router mandou 1 solicitação para o caminho SE e 1 para o SENÃO, com os dois e-mails enviados" width="1234" height="931"><figcaption>Execução no Make: duas solicitações, uma em cada caminho, sem erros.</figcaption></figure>
+    <table class="stack">
+      <thead><tr><th>Colaborador</th><th>Treinamentos</th><th>Status gravado pelo Make</th><th>Aviso enviado</th></tr></thead>
+      <tbody>
+        <tr><td>Rafael Mendes (4587)</td><td>3 válidos</td><td><span class="pill ok">Apto para validação</span></td><td>E-mail ao Coordenador de Segurança</td></tr>
+        <tr><td>Carla Souza (4612)</td><td>Trabalho em Altura vencido</td><td><span class="pill no">Pendente de regularização</span></td><td>E-mail ao supervisor</td></tr>
+        <tr><td>Juliana Rocha (4655)</td><td>3 válidos</td><td><span class="pill ok">Apto para validação</span></td><td>E-mail ao Coordenador de Segurança</td></tr>
+        <tr><td>Bruno Lima (4630)</td><td>Ferramentas Elétricas pendente</td><td><span class="pill no">Pendente de regularização</span></td><td>E-mail ao supervisor</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Duas execuções, em 06/12 e 07/12/2026, com 7 operações cada e nenhum erro.</p>
+
+    <span class="step">Viabilidade</span>
+    <div class="two">
+      <div>
+        <h3>Efeito esperado</h3>
+        <p>A conferência acontece logo após o registro e o coordenador é avisado no mesmo minuto. As esperas de 5h52 e 17h46 deixam de existir. Mantidas as outras esperas e supondo validação em até 30 minutos após o aviso, a liberação de Rafael sairia por volta das 11:10 do mesmo dia: cerca de 3h10 em vez de 26h34 (estimativa).</p>
+      </div>
+      <div>
+        <h3>Custo no Make</h3>
+        <p>Medido no teste: 7 créditos para 2 solicitações. Cada solicitação gasta 3 créditos (busca, gravação e e-mail), e cada verificação do gatilho gasta 1. Com verificações a cada 15 minutos só em horário comercial (40 por dia, cerca de 880 por mês em dias úteis), o plano gratuito comporta umas 40 solicitações por mês; acima disso, o plano Core (10.000 créditos) cobre com folga.</p>
+      </div>
+    </div>
+
+    <span class="step">Limites e aprendizado</span>
+    <div class="two">
+      <div>
+        <h3>Limites desta versão</h3>
+        <p>O registro da solicitação continua manual, feito pela assistente. O gatilho só reage a linhas novas: se um treinamento for regularizado depois, ninguém é avisado sozinho. Os próximos passos são avisar o assistente quando o coordenador aprovar (espera de 1h25) e reconferir automaticamente quem estava pendente.</p>
+      </div>
+      <div>
+        <h3>O que aprendi</h3>
+        <p class="learn">O trabalho levava 37 minutos; o resto era espera por informação. A automação que mais reduz o lead time não é a mais complexa, é um aviso no momento certo, e só dá para enxergar isso medindo antes de escolher a ferramenta.</p>
+      </div>
+    </div>
+    <div class="row links">
+      <a class="btn solid" href="https://docs.google.com/document/d/1euo_FKUA2Sz_7-tq7kuOg8_yWBc3NOs3GBcMYcyYeOA/edit?usp=sharing">Estudo de caso completo</a>
+      <a class="btn" href="https://youtu.be/aPz9glbBU30">Vídeo da automação</a>
+      <a class="btn" href="https://canva.link/a70h4cjjxfn8dxt">Apresentação</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1RUrvZ7QTnhqIGPKMYTp9yaylmE7d3w20Al492YSHHLA/edit?usp=sharing">Planilha de mobilizações</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1hpmywSKbmbBd7Qqes0akeU719godBlmdCeX6SESoy88/edit?usp=sharing">Planilha de treinamentos</a>
+    </div>
+  </div>
+</section>
+
+<style>
+#desafio-01{background:var(--soft)}
+#desafio-01 .figs div,#desafio-01 pre{background:var(--bg)}
+.case.g .flow li{background:var(--soft)}
+.case.g .figs div{background:var(--soft)}.case.g .figs .hot{--hot:#7fe0b0}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flow li{padding:12px 14px;border-radius:10px;background:var(--bg)}
+.flow b{display:block}
+</style>
+<section class="band case g" id="desafio-02">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Desafio 02 · Curso 2 · Gráfica Traço Rápido · em dupla com Fernanda Carvalho</span><h2>O cliente esperava até 1 hora pelo preço; agora recebe em cerca de 1 minuto</h2></div>
+    <div class="two">
+      <div>
+        <span class="step">Problema</span>
+        <p>Uma gráfica rápida de Itapecuru Mirim recebe todos os pedidos pelo WhatsApp. A atendente pergunta os detalhes, faz a conta na calculadora, responde valor e prazo e anota num caderno: cerca de 5 minutos por pedido, mais de 3 horas por dia com uns 40 pedidos (premissa). No pico, o cliente espera de 30 a 60 minutos e muitas vezes desiste. A conta na mão gera erro de valor, o urgente vai para o mesmo caderno que o normal e ninguém sabe quanto foi vendido.</p>
+      </div>
+      <div>
+        <span class="step">Solução (TO BE)</span>
+        <ul class="flow">
+          <li><b>Pedido num formulário</b>produto, quantidade, arquivo, prioridade e pagamento; enviar já é confirmar</li>
+          <li><b>Valor e prazo calculados</b>preço e prazo vêm de uma tabela; urgente custa 30% a mais e fica pronto no mesmo dia</li>
+          <li><b>Cliente avisado na hora</b>e-mail com valor e data de retirada; urgente gera alerta para a produção</li>
+          <li><b>Relatório sozinho</b>a planilha registra status e tempo de resposta, e a aba Relatório se atualiza</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Dois cenários orquestrados no Make</h3>
+    <figure><img src="img/desafio02-cenarios.png" alt="Cenário 1: Google Forms, busca de preço e prazo, cálculo e gravação, HTTP. Cenário 2: Webhook, Gmail ao cliente, Router que manda alerta à produção só nos urgentes e grava status, hora e tempo na planilha" width="1600" height="234"><figcaption>O Cenário 1 cuida do pedido e da fila; o Cenário 2, da comunicação. Eles se falam por HTTP e Webhook.</figcaption></figure>
+
+    <span class="step">Evidência</span>
+    <h3>Pedidos processados no teste</h3>
+    <table class="stack">
+      <thead><tr><th>Pedido em</th><th>Cliente</th><th>Produto</th><th class="n">Qtd.</th><th>Prioridade</th><th class="n">Total</th><th>Pronto em</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>29/11 20:30</td><td>Maria Souza</td><td>Impressão colorida A4</td><td class="n">100</td><td>Urgente</td><td class="n">R$ 195,00</td><td>29/11</td><td><span class="pill ok">Confirmado · avisos enviados</span></td></tr>
+        <tr><td>29/11 20:30</td><td>João Pereira</td><td>Cartão de visita</td><td class="n">2</td><td>Normal</td><td class="n">R$ 90,00</td><td>02/12</td><td><span class="pill ok">Confirmado · avisos enviados</span></td></tr>
+        <tr><td>30/11 00:19</td><td>Alba</td><td>Adesivo vinil A4</td><td class="n">10</td><td>Urgente</td><td class="n">R$ 78,00</td><td>30/11</td><td><span class="pill ok">Confirmado · avisos enviados</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Pedidos de teste gravados pelo Make. A aba Relatório fechou em 3 pedidos, R$ 363,00 vendidos, ticket médio de R$ 121,00, 3 avisos enviados e nenhuma falha.</p>
+
+    <span class="step">Viabilidade</span>
+    <div class="figs">
+      <div class="hot"><strong>~1 min</strong><span>para o cliente receber valor e prazo</span></div>
+      <div><strong>7 → 4</strong><span>módulos no Cenário 1 após otimizar</span></div>
+      <div><strong>96 → 40</strong><span>checagens por dia (só das 8h às 18h)</span></div>
+      <div><strong>~7.800</strong><span>créditos por mês com 40 pedidos por dia</span></div>
+    </div>
+    <p>O consumo medido, de 6 a 7 créditos por pedido, cabe no plano Core do Make (10.000 créditos por mês).</p>
+
+    <span class="step">Limites e aprendizado</span>
+    <div class="two">
+      <div>
+        <h3>Limites desta versão</h3>
+        <p>Os avisos saem por e-mail, e o cliente da gráfica vive no WhatsApp. O prazo não considera o tamanho da fila, e ninguém é avisado quando o pedido fica pronto. Esses são os próximos passos.</p>
+      </div>
+      <div>
+        <h3>O que aprendi</h3>
+        <p class="learn">Separar pedido e comunicação em dois cenários deixou cada um simples de testar e de corrigir. Medir o consumo mudou o desenho: juntar gravações e restringir o horário do gatilho cortou mais da metade das checagens sem perder nenhum pedido.</p>
+      </div>
+    </div>
+    <div class="row links">
+      <a class="btn solid" href="https://docs.google.com/document/d/1MByjyeROsg4k_SI5FZUwNuaGIUGVH9pSop2h2jl26-w/view?usp=sharing">Resumo do projeto</a>
+      <a class="btn" href="https://canva.link/2xazivvmaygluyl">Apresentação</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.form{--line:var(--green);background:var(--soft)}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.tl time{font-weight:800;white-space:nowrap}
+.tl b{display:block;font-size:17.5px}
+.tl span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band form" id="formacao">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Formação e experiência</span><h2>De onde eu venho</h2></div>
+    <ol class="tl">
+      <li><time>Desde 09/2026</time><div><b>Trilha Engenheiro de Agentes de IA · Alura</b><span>Curso livre, em andamento. Trilha completa, do Base ao Nível 3: agentes inteligentes, LLMs e IA em produção.</span></div></li>
+      <li><time>2026</time><div><b>Trilha Automação com IA · Programa Trilhas 3</b><span>Em andamento. SECTI e FAPEMA. Desafios 01 e 02, descritos acima.</span></div></li>
+      <li><time>2020 a 2026</time><div><b>Bacharelado Interdisciplinar em Ciência e Tecnologia · UFMA</b><span>Concluído. TCC: “Agente de Inteligência Artificial para Apoio à Criação de Conteúdo Didático: Uma Proposta Fundamentada em Necessidades Docentes”. É uma fundamentação teórica e uma proposta; o agente não foi implementado.</span></div></li>
+      <li><time>2022 a 2025</time><div><b>Desenvolvedor web freelance</b><span>Front-end com React e back-end com Node.js, para clientes próprios. Encerrado em 2025 para focar na transição para IA aplicada. Também tenho experiência em suporte técnico.</span></div></li>
+      <li><time>2024</time><div><b>Trilha de programação back-end · Trilhas Inova</b><span>Concluída, 400 horas.</span></div></li>
+      <li><time>Próximos passos</time><div><b>Especialização em Análise de Dados e IA · UFMA</b><span>Inscrição feita em 12/2026, EaD. Também sou candidato à Residência em TIC BRISA/UEMA, com início previsto para 03/2027.</span></div></li>
+    </ol>
+    <p class="note" style="margin-top:14px">Cursos complementares: Alura (desenvolvimento web e IA aplicada) e CSS pelo IFRS (30 horas).</p>
+  </div>
+</section>
+
+<style>
+.cont{--line:var(--red)}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--rule);color:var(--mute);font-size:14.5px}
+</style>
+<section class="band cont" id="contato">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">Contato</span><h2>Vamos conversar</h2></div>
+    <p>Sobre IA aplicada, automação ou desenvolvimento web. O caminho mais rápido é o LinkedIn; no GitHub estão meus repositórios.</p>
+    <div class="row">
+      <a class="btn solid" href="https://www.linkedin.com/in/guilherme-de-p%C3%A1dua-b484a3215/">LinkedIn</a>
+      <a class="btn" href="https://github.com/guilhermedpadua">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer>Guilherme de Pádua Ferreira Amorim · Portfólio da Trilha Automação com IA, Programa Trilhas 3 (SECTI e FAPEMA) · 2026</footer>
+</body>
+</html>
